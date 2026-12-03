@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
 const terms = [
+  'Gift cards are valid for 3 years from the date of purchase.',
   'This voucher is non-refundable and cannot be exchanged for cash in part or full.',
   'No extension of the expiry date from the date of issue will be allowed.',
   'Management may reject any voucher that has been tampered with or is otherwise unacceptable.',
@@ -19,7 +20,7 @@ const terms = [
       <div>
         <p class="eyebrow">Gift cards</p>
         <h1>Give the gift of glowing skin</h1>
-        <p class="lead">A digital gift voucher, sent straight to your inbox. For a physical copy, visit us at {site.address.street}, {site.address.suburb}.</p>
+        <p class="lead">Choose any amount from $50 to $1,000. Your digital gift card is emailed straight to you with a unique code, ready to put towards any treatment or consultation. For a physical copy, visit us at {site.address.street}, {site.address.suburb}.</p>
         {site.giftCardUrl
           ? <a class="btn" href={site.giftCardUrl} target="_blank" rel="noopener">Buy a gift card</a>
           : <a class="btn" href="/find">Contact us to buy</a>}

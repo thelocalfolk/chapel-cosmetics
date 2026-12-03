@@ -15,7 +15,8 @@ export const site = {
   // the /book page embeds bookingEmbedUrl.
   bookingUrl: 'https://app.acuityscheduling.com/schedule.php?owner=17302299',
   bookingEmbedUrl: 'https://app.acuityscheduling.com/schedule.php?owner=17302299&ref=embedded_csp',
-  giftCardUrl: '', // TODO
+  // Gift cards are Acuity gift certificates ($50–$1,000), sold from Acuity's store.
+  giftCardUrl: 'https://app.acuityscheduling.com/catalog.php?owner=17302299',
   instagram: 'https://www.instagram.com/chapelcosmetics/',
 };
 
