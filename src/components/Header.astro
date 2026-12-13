@@ -36,6 +36,10 @@ const nav = [
   const nav = document.getElementById('site-nav');
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
+    // Start the menu under the header wherever it currently sits (the announcement
+    // bar above it is only on screen at the top of the page).
+    const bottom = document.querySelector('.header')?.getBoundingClientRect().bottom ?? 64;
+    nav?.style.setProperty('--nav-top', `${Math.max(0, bottom)}px`);
     toggle.setAttribute('aria-expanded', String(!open));
     toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     nav?.classList.toggle('is-open', !open);
@@ -70,7 +74,7 @@ const nav = [
     .header__toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: transform .2s; }
     .header__toggle[aria-expanded='true'] span:first-child { transform: translateY(3.75px) rotate(45deg); }
     .header__toggle[aria-expanded='true'] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-    .header__nav { display: none; position: fixed; inset: 64px 0 0; background: #fff; border-top: 1px solid var(--line); overflow-y: auto; }
+    .header__nav { display: none; position: fixed; inset: var(--nav-top, 64px) 0 0; background: #fff; border-top: 1px solid var(--line); overflow-y: auto; }
     .header__nav.is-open { display: block; }
     .header__nav ul { flex-direction: column; gap: 0; }
     .header__nav li { border-bottom: 1px solid var(--line); }
